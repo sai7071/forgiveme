@@ -1,0 +1,301 @@
+
+<style>
+  @keyframes fadeInTitle {
+    0% { opacity: 0; transform: scale(0.7); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  @keyframes floatHeart {
+    0% { transform: translateY(0) rotate(-10deg) scale(1); opacity: 1; }
+    100% { transform: translateY(-120px) rotate(10deg) scale(0.4); opacity: 0; }
+  }
+  @keyframes shimmer {
+    0%, 100% { text-shadow: 0 0 10px rgba(212,83,126,0.4), 0 0 30px rgba(212,83,126,0.2); }
+    50% { text-shadow: 0 0 20px rgba(212,83,126,0.8), 0 0 50px rgba(212,83,126,0.4); }
+  }
+  @keyframes falling {
+    0% { top: -60px; opacity: 0; transform: rotate(var(--rot)) scale(0.6); }
+    10% { opacity: 1; }
+    90% { opacity: 0.85; }
+    100% { top: 110%; opacity: 0; transform: rotate(var(--rot2)) scale(1.1); }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.15; transform: scale(0.8); }
+    50% { opacity: 0.6; transform: scale(1.2); }
+  }
+  @keyframes gentle-bob {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes fadeInUp {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes borderGlow {
+    0%, 100% { border-color: rgba(212,83,126,0.3); box-shadow: 0 0 0px rgba(212,83,126,0.1); }
+    50% { border-color: rgba(212,83,126,0.7); box-shadow: 0 0 18px rgba(212,83,126,0.25); }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .sorry-root {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1a0a14 0%, #2d0f22 40%, #1a0a1f 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, serif;
+    position: relative;
+    overflow: hidden;
+    padding: 40px 20px;
+  }
+
+  .stars-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    animation: twinkle var(--dur, 2s) ease-in-out infinite;
+    animation-delay: var(--del, 0s);
+  }
+
+  .falling-word {
+    position: fixed;
+    font-family: Georgia, serif;
+    font-weight: bold;
+    pointer-events: none;
+    z-index: 10;
+    left: var(--x);
+    animation: falling var(--speed) linear infinite;
+    animation-delay: var(--delay);
+    top: -60px;
+    white-space: nowrap;
+  }
+
+  .card {
+    position: relative;
+    z-index: 20;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,83,126,0.3);
+    border-radius: 24px;
+    padding: 48px 40px 40px;
+    max-width: 560px;
+    width: 100%;
+    text-align: center;
+    animation: borderGlow 3s ease-in-out infinite, fadeInTitle 1s ease both;
+    backdrop-filter: blur(4px);
+  }
+
+  .big-heart {
+    font-size: 64px;
+    display: block;
+    margin-bottom: 16px;
+    animation: pulse 1.8s ease-in-out infinite, gentle-bob 3s ease-in-out infinite;
+    line-height: 1;
+  }
+
+  .main-title {
+    font-size: clamp(32px, 7vw, 52px);
+    font-weight: 700;
+    color: #f4a0c0;
+    letter-spacing: 2px;
+    animation: shimmer 2.5s ease-in-out infinite, fadeInTitle 1.2s ease both;
+    margin-bottom: 8px;
+  }
+
+  .sub-title {
+    font-size: clamp(14px, 3.5vw, 18px);
+    color: rgba(244,160,192,0.7);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    animation: fadeInUp 1.5s ease both;
+    animation-delay: 0.4s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .message-box {
+    background: rgba(212,83,126,0.08);
+    border: 1px solid rgba(212,83,126,0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 28px;
+    animation: fadeInUp 1.5s ease both;
+    animation-delay: 0.7s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .message-text {
+    font-size: clamp(13px, 3vw, 15px);
+    color: rgba(255,220,235,0.88);
+    line-height: 1.9;
+    font-style: italic;
+  }
+
+  .message-text strong {
+    color: #f4a0c0;
+    font-style: normal;
+  }
+
+  .second-chance {
+    font-size: clamp(15px, 3.5vw, 19px);
+    color: #f4a0c0;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 28px;
+    animation: fadeInUp 1.5s ease both;
+    animation-delay: 1s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .forgive-btn {
+    background: linear-gradient(135deg, #d4537e, #a03060);
+    color: #fff;
+    border: none;
+    border-radius: 50px;
+    padding: 14px 48px;
+    font-size: 18px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    letter-spacing: 1.5px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(212,83,126,0.35);
+    animation: fadeInUp 1.5s ease both;
+    animation-delay: 1.3s;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .forgive-btn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 6px 30px rgba(212,83,126,0.55);
+  }
+
+  .forgiven-msg {
+    display: none;
+    font-size: 22px;
+    color: #f4a0c0;
+    font-weight: bold;
+    animation: fadeInTitle 0.6s ease;
+    letter-spacing: 1px;
+  }
+
+  .heart-burst {
+    position: fixed;
+    font-size: 28px;
+    pointer-events: none;
+    z-index: 100;
+    animation: floatHeart 1.2s ease-out forwards;
+  }
+</style>
+
+<div class="sorry-root" id="root">
+  <div class="stars-layer" id="stars"></div>
+
+  <div class="card">
+    <span class="big-heart">💔</span>
+    <div class="main-title">I Am So Sorry</div>
+    <div class="sub-title">with all my heart</div>
+
+    <div class="message-box">
+      <p class="message-text">
+        I am <strong>truly and deeply sorry</strong> for what I did.<br>
+        It was wrong, and I take full responsibility.<br><br>
+        I <strong>promise</strong> — I will not repeat it again.<br>
+        I have learned, and I have changed.<br><br>
+        Please consider my <strong>sincere apologies</strong>.<br>
+        Everyone deserves a second chance to make things right.
+      </p>
+    </div>
+
+    <div class="second-chance">
+      🙏 Please give me one more chance 🙏
+    </div>
+
+    <button class="forgive-btn" id="forgiveBtn" onclick="onForgive()">
+      I Forgive You ❤️
+    </button>
+
+    <div class="forgiven-msg" id="forgivenMsg">
+      🌸 Thank You So Much! I Will Never Let You Down 🌸
+    </div>
+  </div>
+</div>
+
+<script>
+  const starLayer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div');
+    s.className = 'star';
+    const size = Math.random() * 2.5 + 1;
+    s.style.cssText = `
+      width: ${size}px; height: ${size}px;
+      left: ${Math.random()*100}%;
+      top: ${Math.random()*100}%;
+      --dur: ${1.5 + Math.random()*2.5}s;
+      --del: ${Math.random()*3}s;
+    `;
+    starLayer.appendChild(s);
+  }
+
+  const sorryWords = ['Sorry', 'Forgive Me', 'Sorry', '🙏', 'Forgive', 'Sorry', '💔', 'Please', 'Forgive Me', 'Sorry'];
+  const colors = ['#f4a0c0','#d4537e','#f7c8da','#e87aa8','#f9e0ea','#c46090','#ffd6e8'];
+
+  sorryWords.forEach((word, i) => {
+    const el = document.createElement('div');
+    el.className = 'falling-word';
+    const rot = (Math.random() - 0.5) * 30;
+    const rot2 = rot + (Math.random() - 0.5) * 20;
+    const size = 16 + Math.floor(Math.random() * 20);
+    el.style.cssText = `
+      --x: ${5 + Math.random() * 88}%;
+      --rot: ${rot}deg;
+      --rot2: ${rot2}deg;
+      --speed: ${4 + Math.random() * 5}s;
+      --delay: ${-Math.random() * 8}s;
+      font-size: ${size}px;
+      color: ${colors[i % colors.length]};
+      opacity: 0.85;
+    `;
+    el.textContent = word;
+    document.body.appendChild(el);
+  });
+
+  function onForgive() {
+    const btn = document.getElementById('forgiveBtn');
+    const msg = document.getElementById('forgivenMsg');
+    const heart = document.querySelector('.big-heart');
+    btn.style.display = 'none';
+    msg.style.display = 'block';
+    heart.textContent = '❤️';
+    heart.style.animation = 'pulse 0.8s ease-in-out infinite';
+
+    for (let i = 0; i < 18; i++) {
+      setTimeout(() => {
+        const h = document.createElement('div');
+        h.className = 'heart-burst';
+        h.textContent = ['❤️','🌸','💕','✨','🌺'][Math.floor(Math.random()*5)];
+        h.style.cssText = `
+          left: ${10 + Math.random()*80}%;
+          top: ${20 + Math.random()*60}%;
+          font-size: ${20 + Math.random()*24}px;
+          animation-delay: ${Math.random()*0.3}s;
+        `;
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 1500);
+      }, i * 80);
+    }
+  }
+</script>
